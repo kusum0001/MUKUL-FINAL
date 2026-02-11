@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soon Forever ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<!-- FlipDown CSS -->
+<link rel="stylesheet" href="https://unpkg.com/flipdown@0.3.2/dist/flipdown.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #ffd6e0, #ffc2d1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255,255,255,0.95);
+  border-radius: 25px;
+  padding: 35px;
+  max-width: 750px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  animation: fadeIn 1.5s ease;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(36px, 7vw, 52px);
+  color: #e63956;
+  margin-bottom: 15px;
+}
+
+p {
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.8;
+  color: #444;
+}
+
+#flipdown {
+  margin: 30px auto;
+  transform: scale(0.9);
+}
+
+/* mobile adjustment */
+@media (max-width: 500px) {
+  #flipdown {
+    transform: scale(0.7);
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+#journeyBtn {
+  margin-top: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+
+  /* hidden initially */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+#journeyBtn.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Soon forever begins… ❤️</h1>
+
+<p>
+Forget everything… we are getting married in just a few days.
+Every heartbeat feels closer to the moment we say forever.
+I can’t wait to walk into our new life together,
+laughing, loving, and creating memories for a lifetime.
+</p>
+
+<!-- FlipDown Counter -->
+<div id="flipdown" class="flipdown"></div>
+<button id="journeyBtn" onclick="openJourney()">
+  Open our journey ❤️
+</button>
+
+</div>
+
+<!-- FlipDown JS -->
+<script src="https://unpkg.com/flipdown@0.3.2/dist/flipdown.min.js"></script>
+
+<script>
+// Set wedding date: April 19, 2026 (change year if needed)
+const weddingDate = new Date("April 19, 2026 00:00:00").getTime() / 1000;
+
+// Initialize FlipDown
+new FlipDown(weddingDate)
+  .start()
+  .ifEnded(() => {
+    document.querySelector("#flipdown").innerHTML =
+      "<h2>Today we get married!!! ❤️🎉</h2>";
+  });
+</script>
+
+
+<audio id="bgMusic" autoplay loop>
+  <source src="tu_kya.mp3">
+</audio>
+
+<script>
+window.addEventListener("load", function () {
+  const music = document.getElementById("bgMusic");
+
+  // Try autoplay with sound
+  music.play().catch(() => {
+    // If browser blocks autoplay, play muted first
+    music.muted = true;
+    music.play();
+  });
+});
+</script>
+
+<audio id="bgMusic" loop>
+  <source src="tu_kya.mp3">
+</audio>
+
+<script>
+document.addEventListener("click", () => {
+  const music = document.getElementById("bgMusic");
+  music.play();
+}, { once: true });
+</script>
+
+<audio id="bgMusic" loop>
+  <source src="tu_kya.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startMusic() {
+  const music = document.getElementById("bgMusic");
+  music.play().catch(err => console.log(err));
+}
+
+// Start music on first user interaction
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+</script>
+
+
+
+
+<script>
+/* Show button after 20 seconds */
+setTimeout(() => {
+  document.getElementById("journeyBtn").classList.add("show");
+}, 100);
+
+function openJourney() {
+  window.location.href = "journey.html"; 
+}
+</script>
+
+
+
+</body>
+</html>
